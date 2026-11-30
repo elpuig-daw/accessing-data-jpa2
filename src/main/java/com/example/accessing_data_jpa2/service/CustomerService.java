@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CustomerService {
@@ -21,30 +20,27 @@ public class CustomerService {
 
     public List<CustomerDto> getAllCustomers() {
         List<Customer> lc = customerRepository.findAll();
-        List<CustomerDto> lcdto =  lc.stream()
-                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail()))
+        return lc.stream()
+                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents()))
                 .toList();
-        return lcdto;
     }
 
     public CustomerDto getCustomerById(long id) {
         Customer c = customerRepository.findById(id);
-        CustomerDto cdto = new CustomerDto(c.getFirstName(), c.getLastName(),c.getEmail());
-        return cdto;
+        return new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents());
     }
 
     public List<CustomerDto> getCustomersByLastName(String lastName) {
         List<Customer> lc = customerRepository.findByLastName(lastName);
-        List<CustomerDto> lcdto =  lc.stream()
-                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(),c.getEmail()))
+        return lc.stream()
+                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents()))
                 .toList();
-        return lcdto;
     }
 
     public CustomerDto addCustomer(CustomerDto customerDto) {
         Customer c = new Customer(customerDto.firstName(), customerDto.lastName(), customerDto.email());
         Customer customer = customerRepository.save(c);
-        return new CustomerDto(customer.getFirstName(), customer.getLastName(), customer.getEmail());
+        return new CustomerDto(customer.getFirstName(), customer.getLastName(), customer.getEmail(), customer.getIncidents());
     }
 
     public CustomerDto updateCustomer(Long id, CustomerDto customerDto) {
@@ -57,7 +53,7 @@ public class CustomerService {
         c.setLastName(customerDto.lastName());
         c.setEmail(customerDto.email());
         customerRepository.save(c);
-        return new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail());
+        return new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents());
     }
 
     public void deleteCustomer(Long id) {

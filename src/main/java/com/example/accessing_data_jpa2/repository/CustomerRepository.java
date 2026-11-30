@@ -13,4 +13,5 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
     //List<Customer> findByFirstNameAndLastName(String firstName, String lastName);
     Customer findById(long id);
     //Customer save(Customer customer);
+    boolean existsByEmail(String email);
 }

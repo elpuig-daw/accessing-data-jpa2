@@ -2,9 +2,12 @@ package com.example.accessing_data_jpa2.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "customers")
-public class Customer {
+public class    Customer {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
@@ -17,6 +20,14 @@ public class Customer {
 
     @Column(unique = true)
     private String email;
+
+    @OneToMany(
+            mappedBy = "customer", // "customer" és el NOM DEL CAMP a la classe Incidencia
+            cascade = CascadeType.ALL, // Si esborro un client, esborra les seves incidències
+            orphanRemoval = true, // Si trec una incidència de la llista, s'esborra
+            fetch = FetchType.LAZY // No carreguis les incidències fins que no les demani
+    )
+    private List<Incident> incidents = new ArrayList<>();
 
     protected Customer() {}
 
@@ -31,6 +42,10 @@ public class Customer {
         return String.format(
                 "Customer[id=%d, firstName='%s', lastName='%s']",
                 id, firstName, lastName);
+    }
+
+    public List<Incident> getIncidents() {
+        return incidents;
     }
 
     public Long getId() {
