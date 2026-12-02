@@ -1,14 +1,16 @@
 package com.example.accessing_data_jpa2.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.time.LocalDateTime;
 
+@Data
 @Entity
 @Table(name = "incidents")
 public class Incident {
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(nullable = false)
     private String titol;
@@ -24,7 +26,8 @@ public class Incident {
     private Customer customer;
 
 
-    public Incident() {}
+    public Incident() {
+    }
 
     public Incident(String titol, String descripcio, String estat) {
         this.titol = titol;
@@ -32,43 +35,4 @@ public class Incident {
         this.estat = estat;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public String getTitol() {
-        return titol;
-    }
-
-    public void setTitol(String titol) {
-        this.titol = titol;
-    }
-
-    public String getDescripcio() {
-        return descripcio;
-    }
-
-    public void setDescripcio(String descripcio) {
-        this.descripcio = descripcio;
-    }
-
-    public LocalDateTime getDataObertura() {
-        return dataObertura;
-    }
-
-    public void setDataObertura(LocalDateTime dataObertura) {
-        this.dataObertura = dataObertura;
-    }
-
-    public String getEstat() {
-        return estat;
-    }
-
-    public void setEstat(String estat) {
-        this.estat = estat;
-    }
 }
