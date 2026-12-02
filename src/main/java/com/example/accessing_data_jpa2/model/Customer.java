@@ -32,13 +32,7 @@ public class    Customer {
     )
     private List<Incident> incidents = new ArrayList<>();
 
-    protected Customer() {}
 
-    public Customer(String firstName, String lastName, String email) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-    }
 
 
 }

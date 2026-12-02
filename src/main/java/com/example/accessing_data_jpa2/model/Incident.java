@@ -26,13 +26,4 @@ public class Incident {
     private Customer customer;
 
 
-    public Incident() {
-    }
-
-    public Incident(String titol, String descripcio, String estat) {
-        this.titol = titol;
-        this.descripcio = descripcio;
-        this.estat = estat;
-    }
-
 }
