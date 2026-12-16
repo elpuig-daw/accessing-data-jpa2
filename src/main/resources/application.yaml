@@ -12,7 +12,7 @@ spring:
     show-sql: true
     properties:
       hibernate:
-        # Escriu el SQL en diverses línies i indentat, per llegir-lo millor.
+        # Escriu el SQL en diverses línies i identat, per llegir-lo millor.
         # Altres propietats útils: hibernate.use_sql_comments (afegeix comentaris
         # amb l'origen de cada consulta), hibernate.jdbc.batch_size (insercions en lot).
         format_sql: true

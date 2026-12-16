@@ -19,7 +19,7 @@ PUT http://localhost:8080/customers/1
 Content-Type: application/json
 
 {
-    "firstName": "Linus",
+    "firstName": "Llibert",
     "lastName": "Torvaldz",
     "email": "lt@email.com"
 }

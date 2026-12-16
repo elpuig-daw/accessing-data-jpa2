@@ -1,7 +1,6 @@
 package com.example.accessing_data_jpa2.controller.rest;
 
 import com.example.accessing_data_jpa2.dto.CustomerDto;
-import com.example.accessing_data_jpa2.model.Customer;
 import com.example.accessing_data_jpa2.service.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
